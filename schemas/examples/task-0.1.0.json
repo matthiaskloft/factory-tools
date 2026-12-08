@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/matthiaskloft/factory-schemas/main/task/0.1.0.json",
+  "$schema": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json",
   "schema_version": "0.1.0",
   "kind": "task",
   "repo": "example-owner/example-repo",

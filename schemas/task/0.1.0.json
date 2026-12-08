@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/matthiaskloft/factory-schemas/main/task/0.1.0.json",
+  "$id": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json",
   "title": "Task spec 0.1.0",
   "description": "The specification of one pull-request-sized change, written by an agent and approved by a person before implementation. Specs live in the repository they change, under specs/<issue>-<slug>/task.json, and are never edited after approval; a changed requirement is a new spec. No field is meant for source quotes, private data or literature citations. Tools that use this schema add checks it cannot express, such as plain relative paths and unique acceptance-criteria ids. Released versions of this file never change.",
   "type": "object",
@@ -28,7 +28,7 @@
   ],
   "properties": {
     "$schema": {
-      "const": "https://raw.githubusercontent.com/matthiaskloft/factory-schemas/main/task/0.1.0.json",
+      "const": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json",
       "description": "This schema's URL, so a reader of a spec can find it."
     },
     "schema_version": {

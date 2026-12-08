@@ -1,0 +1,18 @@
+name: Roadmap check
+description: >
+  Check ROADMAP.md against the repository's issues and track labels: closed issues still listed,
+  labelled issues missing, labels that do not match their section. Reports only; run the script
+  with --fix by hand to archive and add issues. The calling job needs `issues: read`.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+
+    - name: Check the roadmap against the issues
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/check_roadmap.py"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}

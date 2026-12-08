@@ -5,7 +5,7 @@ Public pieces of an agent-driven development workflow, shared by the repositorie
 | Folder | Holds |
 |---|---|
 | [`schemas/`](schemas/) | Versioned JSON schemas; released files never change |
-| `actions/` | GitHub Actions other repositories call, pinned by commit SHA (none yet) |
+| `actions/` | GitHub Actions other repositories call, pinned by commit SHA: `roadmap` checks ROADMAP.md against the issues |
 | [`tools/`](tools/) | This repository's own checks |
 
 Formerly `factory-schemas`.

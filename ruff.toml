@@ -1,0 +1,6 @@
+# The strictest rules of the repositories that call the actions, so every script passes theirs.
+line-length = 100
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]

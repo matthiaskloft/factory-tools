@@ -18,7 +18,7 @@ implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
-| task 0.1.0 (not yet released) | [`schemas/task/0.1.0.json`](schemas/task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json` |
+| task 0.1.0 (released 2026-12-09) | [`schemas/task/0.1.0.json`](schemas/task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json` |
 
 An example spec is in [`schemas/examples/`](schemas/examples/).
 

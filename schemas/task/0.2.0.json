@@ -1,0 +1,549 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json",
+  "title": "Task spec 0.2.0",
+  "description": "The specification of one pull-request-sized change, written by an agent and approved by a person before implementation. Specs live in the repository they change, under specs/<issue>-<slug>/task.json, and are never edited after approval; a changed requirement is a new spec. No field is meant for source quotes, private data or literature citations. Tools that use this schema add checks it cannot express, such as plain relative paths and unique acceptance-criteria ids. Released versions of this file never change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schema_version",
+    "kind",
+    "repo",
+    "issue",
+    "title",
+    "problem",
+    "non_goals",
+    "decisions",
+    "interface",
+    "change_level",
+    "acceptance_criteria",
+    "edge_cases",
+    "affected_files",
+    "dependencies",
+    "risk",
+    "size",
+    "docs_to_update"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json",
+      "description": "This schema's URL, so a reader of a spec can find it."
+    },
+    "schema_version": {
+      "const": "0.2.0",
+      "description": "Version of this schema."
+    },
+    "kind": {
+      "const": "task"
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[\\w.-]+/[\\w.-]+$",
+      "description": "owner/name of the target repository; set by the factory."
+    },
+    "issue": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Issue number; set by the factory."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 100
+    },
+    "problem": {
+      "type": "string",
+      "minLength": 10,
+      "description": "What is wrong or missing, and why it matters. No implementation.",
+      "maxLength": 3000
+    },
+    "non_goals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "description": "What this task deliberately does not do.",
+      "maxItems": 15
+    },
+    "decisions": {
+      "type": "array",
+      "description": "Every decision the spec rests on. needs_human: only the maintainer can decide it, so the spec states the options and a recommendation, and approving the spec accepts every open recommendation. decided: a choice the spec agent made within what the brief already states.",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "point",
+          "kind",
+          "affects"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^D-[1-9][0-9]*$",
+            "description": "D-1, D-2 ...; an id never changes or moves to another decision."
+          },
+          "point": {
+            "$ref": "#/$defs/text",
+            "description": "The point decided, as a question or a statement."
+          },
+          "kind": {
+            "enum": [
+              "needs_human",
+              "decided"
+            ],
+            "description": "needs_human: the spec contains an interface entry, acceptance criterion, non-goal or behaviour that no sentence in the issue or a maintainer comment states. decided: a choice within what the brief already states."
+          },
+          "affects": {
+            "type": "array",
+            "maxItems": 15,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Names of interface entries and ids of acceptance criteria that rest on this decision; may be empty."
+          },
+          "why_it_matters": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 300,
+            "description": "Only needs_human."
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Only needs_human. The maintainer answers with the option's letter: a, b ..."
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Only needs_human. The brief and the design are written on it while the decision is open."
+          },
+          "chosen": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Only needs_human, once settled: the text of the chosen option, exactly as in options."
+          },
+          "note": {
+            "$ref": "#/$defs/text",
+            "description": "Only needs_human, once settled: the maintainer's note, if any."
+          },
+          "source": {
+            "enum": [
+              "issue",
+              "maintainer"
+            ],
+            "description": "Only needs_human, once settled: the issue states the answer, or the maintainer answered in a comment."
+          },
+          "issue_sentence": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500,
+            "description": "Only with source issue: the sentence of the issue the answer rests on."
+          },
+          "choice": {
+            "$ref": "#/$defs/text",
+            "description": "Only decided: what was chosen."
+          },
+          "reason": {
+            "$ref": "#/$defs/text",
+            "description": "Only decided: why."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "needs_human"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "why_it_matters",
+                "options",
+                "recommendation"
+              ],
+              "properties": {
+                "choice": false,
+                "reason": false
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "decided"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "choice",
+                "reason"
+              ],
+              "properties": {
+                "why_it_matters": false,
+                "options": false,
+                "recommendation": false,
+                "chosen": false,
+                "note": false,
+                "source": false,
+                "issue_sentence": false
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "chosen"
+              ]
+            },
+            "then": {
+              "required": [
+                "source"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "required": [
+                "chosen"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "note"
+              ]
+            },
+            "then": {
+              "required": [
+                "chosen"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "issue"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "required": [
+                "issue_sentence"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "source": {
+                  "const": "maintainer"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "issue_sentence": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "bug": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current",
+        "expected",
+        "unchanged"
+      ],
+      "description": "Only for bug fixes.",
+      "properties": {
+        "current": {
+          "$ref": "#/$defs/text",
+          "description": "What happens now."
+        },
+        "expected": {
+          "$ref": "#/$defs/text",
+          "description": "What should happen."
+        },
+        "unchanged": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "Behaviour that must stay as it is; input for regression tests.",
+          "maxItems": 15
+        }
+      }
+    },
+    "interface": {
+      "type": "array",
+      "description": "New, changed or removed public interfaces. Empty if the change is internal only.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "name",
+          "signature",
+          "change"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "function",
+              "method",
+              "class",
+              "mcp_tool",
+              "cli",
+              "config",
+              "file_format",
+              "r_function",
+              "http_endpoint",
+              "other"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "signature": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Signature, arguments or format, as precise as the tests need.",
+            "maxLength": 1000
+          },
+          "change": {
+            "enum": [
+              "new",
+              "changed",
+              "removed"
+            ]
+          }
+        }
+      },
+      "maxItems": 20
+    },
+    "change_level": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rung",
+        "justification"
+      ],
+      "description": "Highest rung of the change ladder (standards/change-ladder.md) the task needs.",
+      "properties": {
+        "rung": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "justification": {
+          "$ref": "#/$defs/text",
+          "description": "Why a lower rung is not enough."
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement",
+          "verified_by"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-[1-9][0-9]*$"
+          },
+          "statement": {
+            "$ref": "#/$defs/text",
+            "description": "One testable statement."
+          },
+          "verified_by": {
+            "enum": [
+              "test",
+              "command",
+              "review"
+            ]
+          },
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "For verified_by command: the command whose output proves the criterion."
+          }
+        },
+        "if": {
+          "properties": {
+            "verified_by": {
+              "const": "command"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "command"
+          ]
+        }
+      },
+      "maxItems": 25
+    },
+    "edge_cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "maxItems": 15
+    },
+    "affected_files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "change"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[^/\\\\\\s][^\\\\]*$",
+            "description": "Path relative to the repository root, with forward slashes.",
+            "maxLength": 300
+          },
+          "change": {
+            "enum": [
+              "new",
+              "modified",
+              "deleted"
+            ]
+          }
+        }
+      },
+      "maxItems": 60
+    },
+    "dependencies": {
+      "type": "array",
+      "description": "Dependencies to add, update or remove (rung 6). Empty if none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "change"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string"
+          },
+          "change": {
+            "enum": [
+              "add",
+              "update",
+              "remove"
+            ]
+          }
+        }
+      },
+      "maxItems": 20
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "reason"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "med",
+            "high"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "size": {
+      "enum": [
+        "S",
+        "M",
+        "L"
+      ],
+      "description": "S: up to about 150 changed lines, M: up to about 500, L: more."
+    },
+    "docs_to_update": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      },
+      "maxItems": 20
+    },
+    "supersedes": {
+      "type": "string",
+      "description": "Path of an earlier spec this one replaces.",
+      "pattern": "^specs/[^\\\\\\s]+/task\\.json$"
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
-## task 0.1.0 (unreleased)
+## task 0.1.0 (2026-12-09)
 
 The repository is now `factory-tools` and the schema moved to `schemas/task/`; its `$id` and the
 `$schema` value specs must use changed to the new URL before release.

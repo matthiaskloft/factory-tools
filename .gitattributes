@@ -1,0 +1,3 @@
+# LF in every checkout, also on Windows with core.autocrlf: released schemas are checked byte for
+# byte against schemas/RELEASED.json, and tools that vendor them pin the same hashes.
+* text=auto eol=lf

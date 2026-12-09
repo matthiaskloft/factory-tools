@@ -1,0 +1,127 @@
+{
+  "$schema": "https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json",
+  "schema_version": "0.2.0",
+  "kind": "task",
+  "repo": "example-owner/example-repo",
+  "issue": 42,
+  "title": "Report the schema version in check_ledger",
+  "problem": "check_ledger does not say which schema version it validated against, so users cannot tell whether a pass is still current after an upgrade.",
+  "non_goals": [
+    "Migrating ledgers between schema versions."
+  ],
+  "decisions": [
+    {
+      "id": "D-1",
+      "point": "What is the new result field called?",
+      "kind": "needs_human",
+      "affects": [
+        "check_ledger",
+        "AC-1"
+      ],
+      "why_it_matters": "The name becomes part of the tool's public result.",
+      "options": [
+        "schema_version",
+        "validated_schema_version"
+      ],
+      "recommendation": "schema_version: it matches the ledger header field."
+    },
+    {
+      "id": "D-2",
+      "point": "Should the version also appear in exports?",
+      "kind": "needs_human",
+      "affects": [
+        "AC-2"
+      ],
+      "why_it_matters": "Exports would gain a field that downstream readers have not seen.",
+      "options": [
+        "Only in check_ledger",
+        "In check_ledger and in exports"
+      ],
+      "recommendation": "Only in check_ledger: exports stay unchanged.",
+      "chosen": "Only in check_ledger",
+      "source": "issue",
+      "issue_sentence": "Exports are out of scope; only check_ledger reports the version."
+    },
+    {
+      "id": "D-3",
+      "point": "What does a ledger without a header report?",
+      "kind": "needs_human",
+      "affects": [
+        "AC-1"
+      ],
+      "why_it_matters": "Old ledgers have no header, and the result must say something for them.",
+      "options": [
+        "The vendored version",
+        "null"
+      ],
+      "recommendation": "The vendored version: the result always names a version.",
+      "chosen": "The vendored version",
+      "source": "maintainer",
+      "note": "Keep the type a plain string."
+    },
+    {
+      "id": "D-4",
+      "point": "Where the version string comes from",
+      "kind": "decided",
+      "affects": [],
+      "choice": "Read it from the vendored schema, not from the ledger header.",
+      "reason": "The question is which schema the check used, and that is the vendored one."
+    }
+  ],
+  "interface": [
+    {
+      "kind": "mcp_tool",
+      "name": "check_ledger",
+      "signature": "result gains a schema_version: str field",
+      "change": "changed"
+    }
+  ],
+  "change_level": {
+    "rung": 2,
+    "justification": "The existing result gains one field; no new function is needed."
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "check_ledger returns schema_version equal to the vendored schema's version, also for a ledger without a header.",
+      "verified_by": "test"
+    },
+    {
+      "id": "AC-2",
+      "statement": "Exports do not contain a schema_version field.",
+      "verified_by": "test"
+    },
+    {
+      "id": "AC-3",
+      "statement": "docs/tools.md lists the new field.",
+      "verified_by": "review"
+    }
+  ],
+  "edge_cases": [
+    "A ledger without a header still reports the vendored version."
+  ],
+  "affected_files": [
+    {
+      "path": "src/example/check.py",
+      "change": "modified"
+    },
+    {
+      "path": "tests/test_check_version.py",
+      "change": "new"
+    },
+    {
+      "path": "docs/tools.md",
+      "change": "modified"
+    }
+  ],
+  "dependencies": [],
+  "risk": {
+    "level": "low",
+    "reason": "Additive field in an existing result."
+  },
+  "size": "S",
+  "docs_to_update": [
+    "docs/tools.md",
+    "CHANGELOG.md"
+  ]
+}

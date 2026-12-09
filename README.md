@@ -18,14 +18,18 @@ implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
+| task 0.2.0 (unreleased) | [`schemas/task/0.2.0.json`](schemas/task/0.2.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json` |
 | task 0.1.0 (released 2026-12-09) | [`schemas/task/0.1.0.json`](schemas/task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json` |
 
-An example spec is in [`schemas/examples/`](schemas/examples/).
+An example spec per version is in [`schemas/examples/`](schemas/examples/). Version 0.2.0 replaces
+0.1.0's assumptions and clarifications with decisions; it is released after its first real run.
 
 ### What a task spec holds
 
-One pull-request-sized change: the problem and what is out of scope; assumptions made without
-asking and the answers to questions that were asked; for bug fixes the current, expected and
+One pull-request-sized change: the problem and what is out of scope; the decisions it rests on
+(0.1.0: assumptions made without asking and the answers to questions that were asked). In 0.2.0 a
+decision is either `needs_human`, with options, a recommendation and later the answer, or `decided`,
+a choice made within what the issue already states; for bug fixes the current, expected and
 unchanged behaviour; the public interface that changes; the change level (from 0, no code change,
 to 6, a new dependency or breaking change); numbered acceptance criteria and how each is verified;
 edge cases; the files to create, modify or delete; dependency changes; risk; size; and the

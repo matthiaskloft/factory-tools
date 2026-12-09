@@ -25,8 +25,9 @@ permissions:
   contents: read
   issues: read
 
+# One group per pull request, so open pull requests do not cancel each other's checks.
 concurrency:
-  group: roadmap
+  group: roadmap-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:

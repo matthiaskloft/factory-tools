@@ -79,6 +79,7 @@ def check(
     section_end: dict[str, int] = {}  # index in kept after the section's last non-blank line
     item_end: dict[str, int] = {}  # index in kept after the track's last issue item
     seen: set[int] = set()
+    archived_now: set[int] = set()  # a repeated line is archived only once
     removed_last = False
     i = 0
     while i < len(lines):
@@ -128,6 +129,12 @@ def check(
             block += "".join(lines[i:j])
             i = j
         number = int(match.group(1))
+        after = lines[i] if i < len(lines) else ""
+        if after.strip() and not (after[:1] == "#" or LIST_ITEM.match(after) or FENCE.match(after)):
+            problems.append(
+                f"#{number}: the line after it is not indented, so it is not part of the item; "
+                "indent it or separate it with a blank line"
+            )
         issue = issues.get(number)
         if number in seen:
             problems.append(f"#{number} is listed more than once")
@@ -139,9 +146,15 @@ def check(
                 "transferred or deleted?): remove the line"
             )
         elif not issue.open:
-            archived.setdefault(issue.closed_month, []).append(archive_line(block, issue, track))
             problems.append(f"#{number} is closed and belongs in the archive")
-            fixes.append(f"archived #{number} under {issue.closed_month}")
+            if number in archived_numbers or number in archived_now:
+                fixes.append(f"removed #{number}, already in the archive")
+            else:
+                archived.setdefault(issue.closed_month, []).append(
+                    archive_line(block, issue, track)
+                )
+                archived_now.add(number)
+                fixes.append(f"archived #{number} under {issue.closed_month}")
             removed_last = True
             continue
         elif issue.tracks != (track,):

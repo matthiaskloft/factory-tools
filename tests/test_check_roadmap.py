@@ -158,6 +158,23 @@ class Check(unittest.TestCase):
         self.assertEqual(check_roadmap.check(ROADMAP, issues, {9}).problems, [])
 
 
+    def test_closed_item_is_archived_once(self) -> None:
+        issues = {**BASE, 1: closed_issue(1, "track:search")}
+        twice = ROADMAP.replace("- #2 second", "- #1 again\n- #2 second")
+        result = check_roadmap.check(twice, issues)
+        self.assertEqual(result.archived, {"2026-11": ["- #1 first (track:search)\n"]})
+        self.assertNotIn("#1", result.roadmap)
+        # already in the archive, e.g. after a run that failed before writing the roadmap
+        again = check_roadmap.check(ROADMAP, issues, {1})
+        self.assertEqual(again.archived, {})
+        self.assertNotIn("#1", again.roadmap)
+
+    def test_unindented_line_after_an_item_is_reported(self) -> None:
+        text = ROADMAP.replace("- #1 first\n", "- #1 first that wraps\nonto a line\n")
+        joined = "\n".join(check_roadmap.check(text, BASE).problems)
+        self.assertIn("#1: the line after it is not indented", joined)
+        self.assertEqual(check_roadmap.check(ROADMAP, BASE).problems, [])
+
 class Archive(unittest.TestCase):
     def test_new_archive_and_existing_month(self) -> None:
         first = check_roadmap.add_to_archive("", {"2026-11": ["- #1 a (track:x)\n"]})

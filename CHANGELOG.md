@@ -2,7 +2,7 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
-## task 0.2.0 (unreleased)
+## task 0.2.0 (2026-12-11)
 
 `decisions` replaces `assumptions` and `clarifications`. Each entry has an id `D-n`, the point
 decided, the interface names and acceptance-criterion ids it affects, and a kind:
@@ -13,7 +13,7 @@ decided, the interface names and acceptance-criterion ids it affects, and a kind
 - `decided`: a choice the spec agent made within what the brief already states, with the reason.
 
 The answer fields are allowed on `needs_human` entries only. Everything else is as in 0.1.0, which
-stays valid and unchanged. Not listed in `schemas/RELEASED.json` until its first real run.
+stays valid and unchanged.
 
 ## task 0.1.0 (2026-12-09)
 

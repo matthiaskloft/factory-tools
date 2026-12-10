@@ -18,11 +18,11 @@ implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
-| task 0.2.0 (unreleased) | [`schemas/task/0.2.0.json`](schemas/task/0.2.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json` |
+| task 0.2.0 (released 2026-12-11) | [`schemas/task/0.2.0.json`](schemas/task/0.2.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json` |
 | task 0.1.0 (released 2026-12-09) | [`schemas/task/0.1.0.json`](schemas/task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json` |
 
 An example spec per version is in [`schemas/examples/`](schemas/examples/). Version 0.2.0 replaces
-0.1.0's assumptions and clarifications with decisions; it is released after its first real run.
+0.1.0's assumptions and clarifications with decisions.
 
 ### What a task spec holds
 

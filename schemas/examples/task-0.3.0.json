@@ -76,7 +76,7 @@
         "AC-4"
       ],
       "choice": "Apply the factory's standards file for human-rendered output.",
-      "reason": "standards/outputs/human-rendered.md"
+      "reason": "standards/outputs/human_rendered.md"
     }
   ],
   "interface": [

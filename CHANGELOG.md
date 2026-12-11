@@ -2,6 +2,21 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
+## task 0.3.0 (unreleased)
+
+Three optional additions; a 0.2.0 spec stays valid with only its `$schema` and `schema_version`
+changed.
+
+- `outputs`: what the change produces that someone or something reads. Each entry has a `name`, who
+  consumes it (`human_rendered`, `agent`, `own_tool` or `published`) and a `detail`. It is on the
+  spec, not on `interface`, because a change without an interface entry can still change an output.
+- `acceptance_criteria[].output`: the name of the output a criterion is about.
+- `acceptance_criteria[].needs`: what checking a criterion needs beyond the repository's own test
+  setup (`test_dependency`, `network_host`, `renderer`, `browser`, `maintainer`).
+
+A `decided` entry may now also apply a factory standards file for an output kind, with that file as
+its reason.
+
 ## task 0.2.0 (2026-12-11)
 
 `decisions` replaces `assumptions` and `clarifications`. Each entry has an id `D-n`, the point

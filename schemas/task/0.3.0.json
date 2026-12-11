@@ -366,7 +366,7 @@
     "outputs": {
       "type": "array",
       "maxItems": 10,
-      "description": "What the change produces that someone or something reads. Names are short and unique within the spec. One output with two consumers is two entries. It is on the spec, not on interface, because a change with no interface entry, such as a layout fix, can still change an output.",
+      "description": "What the change produces that someone or something reads. Names are short and must be unique within the spec; tools check it. One output with several consumers is one entry. It is on the spec, not on interface, because a change with no interface entry, such as a layout fix, can still change an output.",
       "items": {
         "type": "object",
         "additionalProperties": false,
@@ -383,13 +383,18 @@
             "description": "Short name of the output; unique within the spec."
           },
           "consumed_by": {
-            "enum": [
-              "human_rendered",
-              "agent",
-              "own_tool",
-              "published"
-            ],
-            "description": "human_rendered: a person reads it through a renderer, browser or terminal. agent: an AI agent receives it through a tool protocol (descriptions, results, errors). own_tool: another tool of this product reads it. published: it is published (a release, a public page, a public repository) and must pass the publication checks."
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "human_rendered",
+                "agent",
+                "own_tool",
+                "published"
+              ]
+            },
+            "description": "Who consumes it; one or more. human_rendered: a person reads it through a renderer, browser or terminal. agent: an AI agent receives it through a tool protocol (descriptions, results, errors). own_tool: another tool of this product reads it. published: it is published (a release, a public page, a public repository) and must pass the publication checks."
           },
           "detail": {
             "$ref": "#/$defs/text",
@@ -481,9 +486,56 @@
                 },
                 "detail": {
                   "$ref": "#/$defs/text",
-                  "description": "Which package, host, renderer or browser, or what the maintainer checks."
+                  "description": "Prose: why the check needs it, or what the maintainer checks."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "The exact value a tool compares. test_dependency: the package name exactly as under dependencies. network_host: a bare hostname, no scheme, port or path. Optional for the other kinds, for example the renderer's package or the browser."
                 }
-              }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "test_dependency"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "name"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "kind": {
+                        "const": "network_host"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "then": {
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "pattern": "^(?=.{1,253}$)([A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?\\.)+[A-Za-z]{2,63}$"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           }
         },

@@ -8,11 +8,15 @@ Three optional additions; a 0.2.0 spec stays valid with only its `$schema` and `
 changed.
 
 - `outputs`: what the change produces that someone or something reads. Each entry has a `name`, who
-  consumes it (`human_rendered`, `agent`, `own_tool` or `published`) and a `detail`. It is on the
+  consumes it (`consumed_by`: a non-empty array of unique values from `human_rendered`, `agent`,
+  `own_tool`, `published`) and a `detail`. Names are unique within the spec; tools check it. It is on the
   spec, not on `interface`, because a change without an interface entry can still change an output.
 - `acceptance_criteria[].output`: the name of the output a criterion is about.
 - `acceptance_criteria[].needs`: what checking a criterion needs beyond the repository's own test
-  setup (`test_dependency`, `network_host`, `renderer`, `browser`, `maintainer`).
+  setup (`test_dependency`, `network_host`, `renderer`, `browser`, `maintainer`). Each need has a
+  `kind`, a prose `detail` and a `name`, the exact value a tool compares: required for
+  `test_dependency` (the package name as under `dependencies`) and `network_host` (a bare hostname,
+  no scheme, port or path), optional for the other kinds.
 
 A `decided` entry may now also apply a factory standards file for an output kind, with that file as
 its reason.

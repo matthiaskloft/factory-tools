@@ -5,7 +5,7 @@
   "repo": "example-owner/example-repo",
   "issue": 42,
   "title": "Report the schema version in check_ledger",
-  "problem": "check_ledger does not say which schema version it validated against, so users cannot tell whether a pass is still current after an upgrade.",
+  "problem": "check_ledger and the generated report page (docs/report.md) do not say which schema version a ledger was validated against, so users cannot tell whether a pass is still current after an upgrade.",
   "non_goals": [
     "Migrating ledgers between schema versions."
   ],
@@ -72,11 +72,24 @@
       "point": "How the report page is laid out",
       "kind": "decided",
       "affects": [
-        "report page",
         "AC-4"
       ],
       "choice": "Apply the factory's standards file for human-rendered output.",
       "reason": "standards/outputs/human_rendered.md"
+    },
+    {
+      "id": "D-6",
+      "point": "How to check the report page's header",
+      "kind": "needs_human",
+      "affects": [
+        "AC-4"
+      ],
+      "why_it_matters": "A dependency change is always the maintainer's call, even when it is test-only.",
+      "options": [
+        "Add markdown-it-py as a test-only dependency and render the page in the test",
+        "Check the page by review only"
+      ],
+      "recommendation": "Add markdown-it-py as a test-only dependency: the test then fails when the header breaks."
     }
   ],
   "interface": [
@@ -90,24 +103,29 @@
   "outputs": [
     {
       "name": "report page",
-      "consumed_by": "human_rendered",
+      "consumed_by": [
+        "human_rendered"
+      ],
       "detail": "A browser; GitHub's Markdown"
     },
     {
       "name": "check_ledger result",
-      "consumed_by": "agent",
+      "consumed_by": [
+        "agent"
+      ],
       "detail": "Returned to an AI agent through the MCP tool protocol"
     }
   ],
   "change_level": {
     "rung": 6,
-    "justification": "The page test needs a Markdown parser, a new development dependency."
+    "justification": "The page test needs a Markdown parser, a new test-only dependency."
   },
   "acceptance_criteria": [
     {
       "id": "AC-1",
       "statement": "check_ledger returns schema_version equal to the vendored schema's version, also for a ledger without a header.",
-      "verified_by": "test"
+      "verified_by": "test",
+      "output": "check_ledger result"
     },
     {
       "id": "AC-2",
@@ -126,12 +144,9 @@
       "output": "report page",
       "needs": [
         {
-          "kind": "renderer",
-          "detail": "A Markdown parser that renders the page"
-        },
-        {
           "kind": "test_dependency",
-          "detail": "markdown-it-py"
+          "name": "markdown-it-py",
+          "detail": "Renders the page so the test can read its header"
         }
       ]
     }

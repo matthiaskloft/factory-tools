@@ -2,6 +2,18 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
+## task 0.4.0 (unreleased)
+
+One optional addition; a 0.3.0 spec stays valid with only its `$schema` and `schema_version`
+changed.
+
+- `acceptance_criteria[].check_with_artifacts`: the artifacts from the repository's factory config
+  that checking a criterion needs (1 to 10 unique names, lowercase letters, digits and hyphens). The
+  factory builds them from the tested commit and gives them to the implementer and the code
+  reviewer; Markdown ones are also posted on the pull request. Each name must match an artifact in
+  the config; tools check it. Unlike `needs` and `output`, it names a file the factory builds so the
+  result can be seen.
+
 ## task 0.3.0 (2026-12-12)
 
 Three optional additions; a 0.2.0 spec stays valid with only its `$schema` and `schema_version`

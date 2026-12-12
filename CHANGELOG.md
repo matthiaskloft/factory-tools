@@ -2,7 +2,7 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
-## task 0.3.0 (unreleased)
+## task 0.3.0 (2026-12-12)
 
 Three optional additions; a 0.2.0 spec stays valid with only its `$schema` and `schema_version`
 changed.

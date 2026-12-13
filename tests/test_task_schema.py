@@ -104,7 +104,7 @@ class CheckWithExampleTest(unittest.TestCase):
 
     def test_rejects_line_breaks_and_control_characters(self) -> None:
         for bad in ("a\nb", "a\rb", "a\r\nb", "a\tb", "a\x00b", "a\x1bb", "a\x7fb",
-                    "a\x85b", "a\u2028b", "a\u2029b"):
+                    "a\x85b", "a\u2028b", "a\u2029b", "Example text\n", "a\n\n"):
             self.assertFalse(self.valid(bad), repr(bad))
 
     def test_rejects_blank_text(self) -> None:

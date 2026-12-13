@@ -555,7 +555,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 300,
-            "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029][^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]*$",
+            "pattern": "^[^\\s\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029][^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]*(?![\\s\\S])",
             "description": "What a change example for this criterion must show: one printable line, no line breaks. The implementer writes the example for exactly this case and the factory runs it and shows its output; the repository's factory config must enable examples, tools check it. It supports a test or review criterion and never replaces it (verified_by stays as it is). May be used together with check_with_std_ref: the reference for the general look, the example for the case."
           }
         },

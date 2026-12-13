@@ -16,8 +16,9 @@ labels are touched. The job summary lists what it did; nothing is posted, pushed
 closed. It needs no checkout and no secret beyond the job's token.
 
 An issue is read again just before each write, and one that was reopened is skipped. A reopen in
-the second between that read and the write still loses its label, so a reopened issue has no
-approval label until the spec is posted again; the factory's implement stage refuses without it.
+the second between that read and the write still loses its label. An issue reopened later has
+already lost its approval label, which is deleted while the issue is closed; the factory's
+implement stage refuses without it until the spec is posted again.
 
 ## Use it in a repository
 

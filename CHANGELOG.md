@@ -2,7 +2,21 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
-## task 0.4.0 (unreleased)
+## task 0.5.0 (unreleased)
+
+Two optional criterion fields; a 0.4.0 spec stays valid once `check_with_artifacts` is renamed
+and its `$schema` and `schema_version` are changed.
+
+- `acceptance_criteria[].check_with_artifacts` is renamed `check_with_std_ref`, with the same shape
+  (1 to 10 unique names, lowercase letters, digits and hyphens). It names the repository's standard
+  references: fixed outputs the factory builds from the tested commit, the same in every pull
+  request, for known cases. The old name is not accepted in 0.5.0; 0.4.0 stays as it was.
+- `acceptance_criteria[].check_with_example`: what a change example for this criterion must show
+  (1 to 300 printable characters, no line breaks). The implementer writes the example for exactly
+  this case and the factory runs it; the repository's factory config must enable examples, tools
+  check it. It may sit next to `check_with_std_ref` and never replaces `verified_by`.
+
+## task 0.4.0 (2026-12-13)
 
 One optional addition; a 0.3.0 spec stays valid with only its `$schema` and `schema_version`
 changed.

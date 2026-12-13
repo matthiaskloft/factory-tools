@@ -1,0 +1,15 @@
+name: Factory housekeeping
+description: >
+  Remove the approval and status labels the software factory leaves on closed issues. Works from
+  the repository's labels and closed issues, so it needs no checkout and does the same on an issue
+  closing, on a schedule and by hand. Never pushes, merges or closes; posts nothing. The calling
+  job needs `issues: write`.
+
+runs:
+  using: composite
+  steps:
+    - name: Remove the labels of closed factory issues
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/housekeeping.py"
+      env:
+        GITHUB_TOKEN: ${{ github.token }}

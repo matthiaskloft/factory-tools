@@ -164,7 +164,8 @@ class OlderVersionsTest(unittest.TestCase):
 
     def test_040_does_not_know_the_new_fields(self) -> None:
         validator = jsonschema.Draft202012Validator(_load("task/0.4.0.json"))
-        for field, value in {"check_with_std_ref": ["render-sample"], "check_with_example": "x"}.items():
+        new_fields = {"check_with_std_ref": ["render-sample"], "check_with_example": "x"}
+        for field, value in new_fields.items():
             spec = _load("examples/task-0.4.0.json")
             spec["acceptance_criteria"][0][field] = value
             self.assertFalse(validator.is_valid(spec), field)

@@ -18,7 +18,8 @@ implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
-| task 0.4.0 (unreleased) | [`schemas/task/0.4.0.json`](schemas/task/0.4.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.4.0.json` |
+| task 0.5.0 (unreleased) | [`schemas/task/0.5.0.json`](schemas/task/0.5.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.5.0.json` |
+| task 0.4.0 (released 2026-12-13) | [`schemas/task/0.4.0.json`](schemas/task/0.4.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.4.0.json` |
 | task 0.3.0 (released 2026-12-12) | [`schemas/task/0.3.0.json`](schemas/task/0.3.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.3.0.json` |
 | task 0.2.0 (released 2026-12-11) | [`schemas/task/0.2.0.json`](schemas/task/0.2.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json` |
 | task 0.1.0 (released 2026-12-09) | [`schemas/task/0.1.0.json`](schemas/task/0.1.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.1.0.json` |
@@ -26,6 +27,7 @@ implementation. Each spec lives in the repository it changes, at
 An example spec per version is in [`schemas/examples/`](schemas/examples/). Version 0.2.0 replaces
 0.1.0's assumptions and clarifications with decisions. Version 0.3.0 adds outputs and what a
 criterion's check needs. Version 0.4.0 adds the factory artifacts a criterion's check needs.
+Version 0.5.0 renames them standard references and adds change examples.
 
 ### What a task spec holds
 

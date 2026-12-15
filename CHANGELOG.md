@@ -2,7 +2,7 @@
 
 Each schema version is a separate file that never changes once released. Dates are release dates.
 
-## task 0.5.0 (unreleased)
+## task 0.5.0 (2026-12-15)
 
 Two optional criterion fields; a 0.4.0 spec stays valid once `check_with_artifacts` is renamed
 and its `$schema` and `schema_version` are changed.

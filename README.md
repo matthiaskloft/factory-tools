@@ -18,7 +18,7 @@ implementation. Each spec lives in the repository it changes, at
 
 | Version | File | URL |
 |---|---|---|
-| task 0.5.0 (unreleased) | [`schemas/task/0.5.0.json`](schemas/task/0.5.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.5.0.json` |
+| task 0.5.0 (released 2026-12-18) | [`schemas/task/0.5.0.json`](schemas/task/0.5.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.5.0.json` |
 | task 0.4.0 (released 2026-12-13) | [`schemas/task/0.4.0.json`](schemas/task/0.4.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.4.0.json` |
 | task 0.3.0 (released 2026-12-12) | [`schemas/task/0.3.0.json`](schemas/task/0.3.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.3.0.json` |
 | task 0.2.0 (released 2026-12-11) | [`schemas/task/0.2.0.json`](schemas/task/0.2.0.json) | `https://raw.githubusercontent.com/matthiaskloft/factory-tools/main/schemas/task/0.2.0.json` |
